@@ -1,0 +1,132 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student FullStack Portal - Signup</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      background-image: url("{% static 'login.jpg' %}");
+      background-size: cover;
+      background-position: center;
+      height: 100vh;
+      display: flex;
+      justify-content: row;
+      align-items: center;
+    }
+
+    .signup-container {
+      background-color:black;
+      padding: 30px;
+      color:yellow;
+      border-radius: 20px;
+      height:500px;
+      width: 400px;
+      overflow-y: scroll;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      position: relative;
+    }
+
+    .signup-container h1 {
+      font-size: 32px;
+      text-align: center;
+      margin-bottom: 20px;
+      color: #2e2e2e;
+    }
+
+    input, button {
+      margin-bottom: 10px;
+    }
+
+    #signup {
+      width: 100%;
+    }
+
+    /* Floating message */
+    #message {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      color: white;
+      padding: 15px 20px;
+      border-radius: 8px;
+      box-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+      z-index: 1000;
+      font-weight: bold;
+    }
+    #h{
+      margin-bottom:550px;
+      margin-right:500px;
+      }
+    #homeicon{
+      size:25px;
+            }
+  </style>
+</head>
+<body>
+<div id="h">
+      <a href="{% url 'home' %}" color:white; id="home"><img src="{% static 'homeicon.png' %}" alt="home" height="45px"></a>
+</div>
+  <div class="signup-container">
+    <h1 style="color:orange;">Sign Up</h1>
+
+    <!-- Floating message -->
+    {% if message_status %}
+    <div id="message" style="background-color: {% if message_status == 'Signup successful!' %}#4BB543{% else %}#FF4C4C{% endif %};">
+      {{ message_status }}
+    </div>
+    <script>
+      setTimeout(function() {
+        document.getElementById('message').style.display = 'none';
+      }, 3000);
+    </script>
+    {% endif %}
+
+    <form method="POST" autocomplete="off">
+      {% csrf_token %}
+
+      <div class="mb-3">
+        <label for="fullname" class="form-label">Full Name</label>
+        <input type="text" name="fullname" class="form-control" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="email" class="form-label">Email</label>
+        <input type="email" name="email" class="form-control" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="username" class="form-label">Username</label>
+        <input type="text" name="username" class="form-control" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="password" class="form-label">Password</label>
+        <input type="password" name="password" class="form-control" autocomplete="new-password" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="confrimpassword" class="form-label">Confirm Password</label>
+        <input type="password" name="confrimpassword" class="form-control" autocomplete="new-password" required>
+      </div>
+
+      <div class="d-grid gap-2">
+        <button type="submit" class="btn btn-primary" id="signup">Sign Up</button>
+        <button type="reset" class="btn btn-secondary">Reset</button>
+      </div>
+
+      <p class="text-center mt-2">
+        Already have an account? <a href="{% url 'login' %}">Sign In</a>
+      </p>
+      
+        
+    </form>
+  </div>
+
+</body>
+</html>
